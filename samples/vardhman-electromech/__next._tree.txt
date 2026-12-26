@@ -1,0 +1,4 @@
+:HL["/Satyam-Choure-portfolio/samples/vardhman-electromech/_next/static/chunks/1bt46auwo8_p6.css","style"]
+:HL["/Satyam-Choure-portfolio/samples/vardhman-electromech/_next/static/media/PlusJakartaSans_Variable-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"85l5kvvxMA3bshtjqLDTj","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
