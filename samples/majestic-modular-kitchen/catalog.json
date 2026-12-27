@@ -1,0 +1,162 @@
+{
+  "products": [
+    {
+      "id": "island-kitchen",
+      "name": "Island Modular Kitchen",
+      "line": "German & Italian · island layout",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-01.jpg",
+      "alt": "Modern island modular kitchen built in Faridabad by Majestic",
+      "desc": "A full island modular kitchen built in our 4,000 sq.ft. Faridabad production unit. Marine plywood carcass with PU or acrylic shutters and soft-close Hettich or Blum channels, measured and fitted for your home.",
+      "specs": [
+        { "k": "Layout", "v": "Island / custom U-shape" },
+        { "k": "Carcass", "v": "BWR / Marine plywood" },
+        { "k": "Shutters", "v": "PU, acrylic or laminate" },
+        { "k": "Hardware", "v": "Hettich / Blum / Godrej" },
+        { "k": "Production", "v": "4,000 sq.ft. Faridabad unit" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "l-shaped-kitchen",
+      "name": "L-Shaped Kitchen",
+      "line": "Modular kitchen · corner storage",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-02.jpg",
+      "alt": "L-shaped modular kitchen with overhead cabinets",
+      "desc": "Built for apartments and independent floors across Faridabad and Delhi-NCR. Maximises corner space with pull-out pantry units, tall appliance towers and Kaff chimney/hob integration.",
+      "specs": [
+        { "k": "Layout", "v": "L-shaped modular" },
+        { "k": "Hardware", "v": "Hettich / Blum soft-close" },
+        { "k": "Appliances", "v": "Kaff chimney & hob ready" },
+        { "k": "Finish", "v": "Matte PU / Century laminate" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "straight-kitchen",
+      "name": "Straight Parallel Kitchen",
+      "line": "Compact · steel & marine ply",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-03.jpg",
+      "alt": "Straight modular kitchen with sleek overhead storage",
+      "desc": "Clean single-wall or parallel galley layout engineered for daily Indian cooking. Moisture-resistant marine ply core with easy-wipe shutters and seamless under-cabinet lighting.",
+      "specs": [
+        { "k": "Layout", "v": "Straight / parallel" },
+        { "k": "Core", "v": "Marine plywood / steel" },
+        { "k": "Hardware", "v": "Godrej / Hettich" },
+        { "k": "Service area", "v": "Faridabad, Gurgaon, Delhi-NCR" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "designer-wardrobe",
+      "name": "Designer Wardrobe",
+      "line": "Sliding & hinged · custom height",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-04.jpg",
+      "alt": "Custom floor-to-ceiling modular wardrobe",
+      "desc": "Floor-to-ceiling wardrobes with custom internal organisers, soft-close sliding tracks or hinged doors. Built to your wall width with loft storage and integrated dressing mirrors.",
+      "specs": [
+        { "k": "Doors", "v": "Sliding or hinged" },
+        { "k": "Board", "v": "Century / Sonear ply" },
+        { "k": "Hardware", "v": "Blum / Hettich channels" },
+        { "k": "Finish", "v": "Veneer, PU or fluted" }
+      ],
+      "tags": ["ed", "shop", "featured"]
+    },
+    {
+      "id": "lcd-tv-panel",
+      "name": "LCD & TV Panel Unit",
+      "line": "Living room · concealed wiring",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-05.jpg",
+      "alt": "Custom LCD and TV wall panel with storage drawers",
+      "desc": "Made-to-measure living room TV wall with floating console drawers, concealed cable routing and warm back-lit panelling matched to your room palette.",
+      "specs": [
+        { "k": "Width", "v": "Custom to wall size" },
+        { "k": "Storage", "v": "Soft-close console drawers" },
+        { "k": "Finish", "v": "Laminate, veneer or PU" }
+      ],
+      "tags": ["ed", "featured"]
+    },
+    {
+      "id": "vanity-unit",
+      "name": "Bathroom Vanity Unit",
+      "line": "Waterproof · custom basin cabinet",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-06.jpg",
+      "alt": "Modular vanity cabinet unit",
+      "desc": "Moisture-proof vanity cabinets built with marine-grade core and stone or solid-surface tops, sized cleanly for your bathroom alcove.",
+      "specs": [
+        { "k": "Core", "v": "Waterproof marine ply" },
+        { "k": "Hardware", "v": "Stainless soft-close" },
+        { "k": "Finish", "v": "PU / high-gloss acrylic" }
+      ],
+      "tags": ["ed", "featured"]
+    },
+    {
+      "id": "italian-kitchen-pro",
+      "name": "Italian Gloss Kitchen",
+      "line": "Modular kitchen · handleless",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-07.jpg",
+      "alt": "Handleless glossy modular kitchen",
+      "desc": "Handleless Gola-profile modular kitchen with tall pantry pull-outs, corner carousels and concealed appliance housings.",
+      "specs": [
+        { "k": "Profile", "v": "Handleless Gola" },
+        { "k": "Hardware", "v": "Blum / Hettich" },
+        { "k": "Finish", "v": "High-gloss acrylic / PU" }
+      ],
+      "tags": ["featured", "shop"]
+    },
+    {
+      "id": "walk-in-wardrobe",
+      "name": "Walk-In & Loft Wardrobe",
+      "line": "Bedroom · full wall storage",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-08.jpg",
+      "alt": "Full-wall modular wardrobe in a bedroom",
+      "desc": "Custom bedroom wardrobe system with glass-front accessory drawers, saree trays and full-height loft shutters.",
+      "specs": [
+        { "k": "Height", "v": "Floor to ceiling" },
+        { "k": "Internals", "v": "Custom drawers & hangers" },
+        { "k": "Hardware", "v": "Hettich / Godrej" }
+      ],
+      "tags": ["featured"]
+    },
+    {
+      "id": "false-ceiling-interior",
+      "name": "Full Home Interior & POP",
+      "line": "Turnkey · ceilings & woodwork",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/majestic-modular-kitchen/images/gallery/maj-09.jpg",
+      "alt": "Complete residential interior and modular woodwork",
+      "desc": "Complete home woodwork, false ceilings, partitions and modular kitchens executed by our 25+ member team across Faridabad and Delhi-NCR.",
+      "specs": [
+        { "k": "Scope", "v": "Kitchen, wardrobes, ceiling, TV unit" },
+        { "k": "Team", "v": "25+ in-house specialists" },
+        { "k": "Experience", "v": "18+ years in NCR" }
+      ],
+      "tags": ["featured"]
+    }
+  ]
+}
