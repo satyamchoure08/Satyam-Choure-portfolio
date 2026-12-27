@@ -1,0 +1,155 @@
+{
+  "products": [
+    {
+      "id": "modular-kitchen-l",
+      "name": "L-Shaped Modular Kitchen",
+      "line": "Modular kitchen · custom-designed",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-01.jpg",
+      "alt": "Green L-shaped modular kitchen with wood-finish wall units",
+      "desc": "An ergonomic, custom-designed modular kitchen planned around your walls, appliances and the way you cook. Designed in 3D first, then made in our factory and installed by our team.",
+      "specs": [
+        { "k": "Type", "v": "Modular kitchen" },
+        { "k": "Layout", "v": "Planned to your kitchen" },
+        { "k": "Process", "v": "3D design, factory production, installation" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "glass-kitchen",
+      "name": "Glass-Front Kitchen",
+      "line": "Modular kitchen · dark glass uppers",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-02.jpg",
+      "alt": "Modular kitchen with dark glass upper cabinets and lit shelves",
+      "desc": "Dark glass upper shutters with lit open shelving over a clean base. Every size is made to fit your kitchen.",
+      "specs": [
+        { "k": "Type", "v": "Modular kitchen" },
+        { "k": "Sizes", "v": "Made to your kitchen" },
+        { "k": "Process", "v": "3D design, factory production, installation" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "gloss-kitchen",
+      "name": "High-Gloss Kitchen",
+      "line": "Modular kitchen · acrylic range",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-03.jpg",
+      "alt": "Pastel high-gloss modular kitchen",
+      "desc": "Smooth, high-shine shutters for a clean modern kitchen. Ask us about our acrylic kitchen range and finishes.",
+      "specs": [
+        { "k": "Type", "v": "Modular kitchen" },
+        { "k": "Finish", "v": "Ask about the acrylic range" },
+        { "k": "Process", "v": "3D design, factory production, installation" }
+      ],
+      "tags": ["ed", "shop", "featured"]
+    },
+    {
+      "id": "glass-profile-wardrobe",
+      "name": "Glass Profile Wardrobe",
+      "line": "Wardrobe · lit glass shutters",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-04.jpg",
+      "alt": "Walk-in glass profile wardrobe with warm interior lighting",
+      "desc": "Slim-profile glass shutters with warm lighting inside, so every shelf is on show. Built to your wall and ceiling height.",
+      "specs": [
+        { "k": "Type", "v": "Glass profile wardrobe" },
+        { "k": "Sizes", "v": "Made to your room" },
+        { "k": "Process", "v": "3D design, factory production, installation" }
+      ],
+      "tags": ["ed", "shop", "featured"]
+    },
+    {
+      "id": "sliding-wardrobe",
+      "name": "Sliding Wardrobe",
+      "line": "Wardrobe · space-saving",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-05.jpg",
+      "alt": "Grey sliding-door wardrobe with open side shelves",
+      "desc": "Sleek sliding doors that need no swing space, ideal for compact bedrooms. Open side shelves for daily use.",
+      "specs": [
+        { "k": "Type", "v": "Sliding wardrobe" },
+        { "k": "Sizes", "v": "Made to your room" },
+        { "k": "Process", "v": "3D design, factory production, installation" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "office-workstations",
+      "name": "Office Furniture",
+      "line": "Office · desks & storage",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-06.jpg",
+      "alt": "Office workstations with tall storage cabinets",
+      "desc": "Office desks with tall storage built in. We also make modern L-shaped executive desks in dark walnut finishes with sturdy plywood construction.",
+      "specs": [
+        { "k": "Type", "v": "Office furniture" },
+        { "k": "Range", "v": "Workstations, L-shaped executive desks" },
+        { "k": "Build", "v": "Plywood construction" }
+      ],
+      "tags": ["ed", "featured"]
+    },
+    {
+      "id": "full-wall-wardrobe",
+      "name": "Full-Wall Wardrobe",
+      "line": "Wardrobe · two-tone",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-07.jpg",
+      "alt": "Full-wall two-tone wardrobe with lit open display shelves",
+      "desc": "Wall-to-wall storage with a two-tone finish and lit display shelves at the ends.",
+      "specs": [
+        { "k": "Type", "v": "Modular wardrobe" },
+        { "k": "Sizes", "v": "Made to your wall" },
+        { "k": "Process", "v": "3D design, factory production, installation" }
+      ],
+      "tags": ["featured", "shop"]
+    },
+    {
+      "id": "wardrobe-interiors",
+      "name": "Wardrobe Interiors",
+      "line": "Installed wardrobe · inside view",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-08.jpg",
+      "alt": "Installed wardrobe opened to show shelves and hanging space",
+      "desc": "Planned inside as carefully as outside: hanging space, open shelving and drawers placed where you need them.",
+      "specs": [
+        { "k": "Inside", "v": "Hanging space, shelves, drawers" },
+        { "k": "Sizes", "v": "Made to your room" }
+      ],
+      "tags": ["featured"]
+    },
+    {
+      "id": "office-cabin",
+      "name": "Office Cabin Setup",
+      "line": "Office · cabins & open floors",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/modular-furniture-mumbai/images/gallery/mf-09.jpg",
+      "alt": "Office with glass cabin and desks",
+      "desc": "Desks and storage for cabins and open office floors, made to your layout.",
+      "specs": [
+        { "k": "Type", "v": "Office furniture" },
+        { "k": "Sizes", "v": "Made to your office" }
+      ],
+      "tags": ["featured"]
+    }
+  ]
+}

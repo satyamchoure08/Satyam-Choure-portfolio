@@ -1,0 +1,216 @@
+{
+  "products": [
+    {
+      "id": "seat-oshiwara",
+      "name": "Seat Oshiwara",
+      "line": "Corner sofa · 6 seats",
+      "price": 49500,
+      "oldPrice": 58000,
+      "badge": "sale",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-03.jpg",
+      "alt": "Blue and grey corner sofa with floral cushions",
+      "desc": "A deep six-seat corner built for a family living room. The frame is joined in teak and ply-core, webbed by hand, then upholstered in a blue-grey linen blend with loose floral cushions. Any arm of the L can be shortened or lengthened without changing the look.",
+      "specs": [
+        { "k": "Length (long side)", "v": "112 in · 284 cm" },
+        { "k": "Length (short side)", "v": "86 in · 218 cm" },
+        { "k": "Depth", "v": "38 in · 97 cm" },
+        { "k": "Height", "v": "32 in · 81 cm" },
+        { "k": "Seat height", "v": "17 in · 43 cm" },
+        { "k": "Seats", "v": "6" },
+        { "k": "Frame", "v": "Teak + ply-core" },
+        { "k": "Upholstery", "v": "Linen blend, removable covers" },
+        { "k": "Lead time", "v": "14–18 days" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "table-rond",
+      "name": "Table Rond",
+      "line": "Round dining · cane & oak",
+      "price": 32500,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-01.jpg",
+      "alt": "Round cane and oak dining table with four chairs",
+      "desc": "A round oak-top table on a cane-wrapped base, with four cane-back chairs. Round tops are the easiest fit in a Mumbai dining room — no sharp corner to squeeze past. The top diameter can be cut to your room and the set opens to six chairs.",
+      "specs": [
+        { "k": "Table diameter", "v": "48 in · 122 cm" },
+        { "k": "Table height", "v": "30 in · 76 cm" },
+        { "k": "Chair seat height", "v": "18 in · 46 cm" },
+        { "k": "Seats", "v": "4, extends to 6" },
+        { "k": "Top", "v": "Solid oak, matte finish" },
+        { "k": "Base", "v": "Cane over hardwood" },
+        { "k": "Lead time", "v": "10–14 days" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "seat-leather",
+      "name": "Seat Leather",
+      "line": "L-shape · cream leather",
+      "price": 89000,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-08.jpg",
+      "alt": "Cream leather L-shaped sofa built in the workshop",
+      "desc": "The largest piece we build: a cream leather L with a chaise long enough to lie on. Kiln-dried teak frame, high-density foam, and leather stitched in-house so seams line up across the corner. Photographed here on the shop floor before delivery.",
+      "specs": [
+        { "k": "Length", "v": "104 in · 264 cm" },
+        { "k": "Chaise", "v": "62 in · 157 cm" },
+        { "k": "Depth", "v": "36 in · 91 cm" },
+        { "k": "Height", "v": "31 in · 79 cm" },
+        { "k": "Seat height", "v": "16 in · 41 cm" },
+        { "k": "Seats", "v": "5 + chaise" },
+        { "k": "Leather", "v": "Full-grain, cream" },
+        { "k": "Frame", "v": "Kiln-dried teak" },
+        { "k": "Lead time", "v": "18–21 days" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "seat-teal",
+      "name": "Seat Teal",
+      "line": "Sectional · teal weave",
+      "price": 54999,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-09.jpg",
+      "alt": "Teal sectional sofa with two ottomans",
+      "desc": "A long low sectional with two matching ottomans that push together as a bench or split into side tables. Teal performance weave wipes clean, which is why we recommend it for homes with children. Built in modules so it can come up a narrow staircase.",
+      "specs": [
+        { "k": "Length", "v": "118 in · 300 cm" },
+        { "k": "Depth", "v": "40 in · 101 cm" },
+        { "k": "Height", "v": "33 in · 84 cm" },
+        { "k": "Ottomans", "v": "2 × 26 in square · 66 cm" },
+        { "k": "Seats", "v": "5 + 2 ottomans" },
+        { "k": "Upholstery", "v": "Teal performance weave" },
+        { "k": "Frame", "v": "Teak + ply-core" },
+        { "k": "Lead time", "v": "14–18 days" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "chair-velvet",
+      "name": "Chair Velvet",
+      "line": "Dining chair · quilted velvet",
+      "price": 4200,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-05.jpg",
+      "alt": "Quilted beige velvet dining chairs at a marble table",
+      "desc": "A quilted-back dining chair with a firm seat that holds its shape after years of daily use. Sold singly or as a set — most customers take six. Velvet, leatherette or woven fabric, all at the same price.",
+      "specs": [
+        { "k": "Width", "v": "20 in · 51 cm" },
+        { "k": "Depth", "v": "22 in · 56 cm" },
+        { "k": "Height", "v": "34 in · 86 cm" },
+        { "k": "Seat height", "v": "18 in · 46 cm" },
+        { "k": "Frame", "v": "Solid wood, screwed joints" },
+        { "k": "Upholstery", "v": "Quilted velvet" },
+        { "k": "Lead time", "v": "7–10 days" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "seat-beige",
+      "name": "Seat Beige",
+      "line": "Corner sofa · linen blend",
+      "price": 46500,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-07.jpg",
+      "alt": "Beige corner sofa delivered to a customer",
+      "desc": "A five-seat corner in a soft beige linen blend, built for a small flat where a full L would not fit. Seat depth was reduced by four inches for this order at no extra cost. Cushions are removable and the covers can be washed.",
+      "specs": [
+        { "k": "Length", "v": "96 in · 244 cm" },
+        { "k": "Depth", "v": "36 in · 91 cm" },
+        { "k": "Height", "v": "31 in · 79 cm" },
+        { "k": "Seat height", "v": "17 in · 43 cm" },
+        { "k": "Seats", "v": "5" },
+        { "k": "Upholstery", "v": "Linen blend, washable covers" },
+        { "k": "Lead time", "v": "12–16 days" }
+      ],
+      "tags": ["ed", "featured"]
+    },
+    {
+      "id": "suite-no-1",
+      "name": "Suite No. 1",
+      "line": "Bedroom · 5 pieces",
+      "price": 124000,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-02.jpg",
+      "alt": "Upholstered bedroom suite with wood side tables and TV unit",
+      "desc": "A full bedroom built as one set: upholstered bed, two side tables, a TV unit and a dresser in matching walnut laminate. Because we make all five pieces together, the veneer grain and hardware match. Bed size follows your mattress.",
+      "specs": [
+        { "k": "Bed (queen)", "v": "60 × 78 in · 152 × 198 cm" },
+        { "k": "Headboard height", "v": "48 in · 122 cm" },
+        { "k": "Side tables", "v": "18 × 16 × 20 in each" },
+        { "k": "TV unit", "v": "60 in long · 152 cm" },
+        { "k": "Pieces", "v": "5" },
+        { "k": "Finish", "v": "Walnut laminate + upholstery" },
+        { "k": "Lead time", "v": "18–21 days" }
+      ],
+      "tags": ["featured", "shop"]
+    },
+    {
+      "id": "walnut-six",
+      "name": "Walnut Six",
+      "line": "Dining · 6 chairs",
+      "price": 68000,
+      "oldPrice": 76000,
+      "badge": "sale",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/gallery/aura-06.jpg",
+      "alt": "Walnut dining table with six chairs",
+      "desc": "A walnut-veneer top on a solid teak base, with six upholstered chairs. The table length can be trimmed to your wall or extended for guests — the base is set independently of the top, so the change is invisible.",
+      "specs": [
+        { "k": "Table size", "v": "72 × 36 in · 183 × 91 cm" },
+        { "k": "Table height", "v": "30 in · 76 cm" },
+        { "k": "Chairs", "v": "6 upholstered" },
+        { "k": "Top", "v": "Walnut veneer, matte PU" },
+        { "k": "Base", "v": "Solid teak" },
+        { "k": "Lead time", "v": "12–16 days" }
+      ],
+      "tags": ["ed", "featured"]
+    },
+    {
+      "id": "marble-six",
+      "name": "Marble Six",
+      "line": "Dining · marble top",
+      "price": 72000,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/reviews/aura-review-03.jpg",
+      "alt": "Marble top dining table delivered to a customer home",
+      "desc": "Italian marble top on a heavy solid-wood base, delivered to a customer in Oshiwara. Marble slabs are chosen in person at the workshop, so you see the actual veining before we cut. Sealed twice against tea and turmeric stains.",
+      "specs": [
+        { "k": "Table size", "v": "70 × 38 in · 178 × 97 cm" },
+        { "k": "Table height", "v": "30 in · 76 cm" },
+        { "k": "Top", "v": "Italian marble, 18 mm" },
+        { "k": "Base", "v": "Solid wood" },
+        { "k": "Chairs", "v": "6, upholstered" },
+        { "k": "Lead time", "v": "15–18 days" }
+      ],
+      "tags": ["featured"]
+    },
+    {
+      "id": "cream-tuft",
+      "name": "Cream Tuft",
+      "line": "Dining · tufted back",
+      "price": 64000,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/aura-furniture/images/reviews/aura-review-01.jpg",
+      "alt": "Cream tufted dining set in a customer home",
+      "desc": "A cream tufted dining set measured on site before cutting. Tufting is done by hand, which is why the backs cost more than a plain chair — and why they still look sharp after years of use. Table and chair sizes both adjustable.",
+      "specs": [
+        { "k": "Table size", "v": "66 in round · 168 cm" },
+        { "k": "Table height", "v": "30 in · 76 cm" },
+        { "k": "Chairs", "v": "6, tufted back" },
+        { "k": "Seat height", "v": "19 in · 48 cm" },
+        { "k": "Upholstery", "v": "Cream leatherette" },
+        { "k": "Lead time", "v": "12–15 days" }
+      ],
+      "tags": ["featured"]
+    }
+  ]
+}

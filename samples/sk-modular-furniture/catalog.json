@@ -1,0 +1,158 @@
+{
+  "products": [
+    {
+      "id": "office-workstation",
+      "name": "Modular Office Workstation",
+      "line": "Office B2B · Pandesara factory",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-01.jpg",
+      "alt": "Modular office workstation built by SK Furniture in Surat",
+      "desc": "Direct-from-factory modular office workstations built in Pandesara GIDC, Surat. Designed for teams of 4 to 50+ with integrated cable raceways, privacy partitions and under-desk pedestals.",
+      "specs": [
+        { "k": "Configuration", "v": "Linear, L-desk or cluster" },
+        { "k": "Top", "v": "Pre-laminated engineered board" },
+        { "k": "Frame", "v": "Powder-coated MS / modular" },
+        { "k": "Factory", "v": "Pandesara GIDC, Surat" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "executive-office-table",
+      "name": "Executive Office Table",
+      "line": "Office table · side credenza",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-02.webp",
+      "alt": "Executive office table with side storage",
+      "desc": "Wide executive desk with attached side credenza and lockable drawers. Built to your cabin size with matching wood-grain laminate and grommet wire management.",
+      "specs": [
+        { "k": "Type", "v": "Executive desk + credenza" },
+        { "k": "Storage", "v": "3-drawer lockable pedestal" },
+        { "k": "Finish", "v": "Walnut / teak / matte laminate" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "office-chairs",
+      "name": "Ergonomic Office Chairs",
+      "line": "Mesh & executive seating",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-03.webp",
+      "alt": "Ergonomic office chairs for workstations and cabins",
+      "desc": "High-back mesh, executive revolving and visitor chairs supplied for offices across Surat. Breathable lumbar support, hydraulic height adjustment and heavy-duty castors.",
+      "specs": [
+        { "k": "Options", "v": "High-back, mid-back, visitor" },
+        { "k": "Adjustment", "v": "Pneumatic height + tilt lock" },
+        { "k": "Supply", "v": "Single piece or bulk office orders" }
+      ],
+      "tags": ["ed", "shop"]
+    },
+    {
+      "id": "filing-cabinet",
+      "name": "Modular Filing Cabinet",
+      "line": "Office storage · lockable",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-04.webp",
+      "alt": "Modular filing cabinet for office documents",
+      "desc": "Organised office filing cabinets and full-height storage units built at our Pandesara workshop to keep files, binders and office supplies neatly locked away.",
+      "specs": [
+        { "k": "Configuration", "v": "2, 3 or 4-door / drawer units" },
+        { "k": "Locking", "v": "Central cam lock" },
+        { "k": "Finish", "v": "Matched to office desks" }
+      ],
+      "tags": ["ed", "shop", "featured"]
+    },
+    {
+      "id": "modular-wardrobe",
+      "name": "Custom Modular Wardrobe",
+      "line": "Home · sliding & hinged",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-05.webp",
+      "alt": "Custom modular wardrobe made in Surat",
+      "desc": "Space-saving bedroom wardrobes made to your wall dimensions. Choice of sliding or hinged doors, internal hanging rods, drawers and top loft compartments.",
+      "specs": [
+        { "k": "Doors", "v": "Sliding or hinged" },
+        { "k": "Sizes", "v": "Custom to bedroom wall" },
+        { "k": "Lead time", "v": "Direct factory build" }
+      ],
+      "tags": ["ed", "featured"]
+    },
+    {
+      "id": "storage-bed",
+      "name": "Modular Hydraulic Bed",
+      "line": "Home · queen & king storage",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-06.webp",
+      "alt": "Modern storage bed manufactured by SK Furniture",
+      "desc": "Sturdy box-storage and hydraulic-lift beds built for everyday durability. Custom headboard heights and matching bedside tables available.",
+      "specs": [
+        { "k": "Sizes", "v": "Queen / King" },
+        { "k": "Storage", "v": "Box or hydraulic lift" },
+        { "k": "Headboard", "v": "Upholstered or wood laminate" }
+      ],
+      "tags": ["ed", "featured"]
+    },
+    {
+      "id": "tv-unit-console",
+      "name": "Modular TV Unit",
+      "line": "Living room · wall console",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "new",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-07.webp",
+      "alt": "Modular TV unit and wall storage",
+      "desc": "Clean wall-mounted and floor-standing TV units designed to organise media boxes, remotes and living room essentials without clutter.",
+      "specs": [
+        { "k": "Width", "v": "4 ft to 8 ft custom" },
+        { "k": "Storage", "v": "Open shelves + closed drawers" },
+        { "k": "Delivery", "v": "Across Surat" }
+      ],
+      "tags": ["featured", "shop"]
+    },
+    {
+      "id": "conference-table",
+      "name": "Conference & Meeting Table",
+      "line": "Office B2B · 6 to 12 seats",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-08.webp",
+      "alt": "Conference table for Surat offices",
+      "desc": "Boardroom and meeting tables sized for 6, 8 or 12 people, with concealed power-box cutouts and sturdy modular bases.",
+      "specs": [
+        { "k": "Seating", "v": "6 to 12+ persons" },
+        { "k": "Cable box", "v": "Pop-up power & LAN ready" },
+        { "k": "Bulk", "v": "Full office setup pricing" }
+      ],
+      "tags": ["featured"]
+    },
+    {
+      "id": "complete-office-setup",
+      "name": "Complete Office Setup",
+      "line": "Turnkey · tables, chairs & storage",
+      "price": 0,
+      "oldPrice": 0,
+      "badge": "",
+      "image": "/Satyam-Choure-portfolio/samples/sk-modular-furniture/images/gallery/sk-09.webp",
+      "alt": "Complete modular office setup by SK Furniture Surat",
+      "desc": "One-stop office furniture package directly from our Pandesara GIDC factory: workstations, director desks, chairs, conference tables and filing cabinets.",
+      "specs": [
+        { "k": "Scope", "v": "Workstations, cabins, chairs, storage" },
+        { "k": "Location", "v": "Pandesara GIDC, Udhana, Surat" },
+        { "k": "Hours", "v": "Open 7 days · 9 am – 8 pm" }
+      ],
+      "tags": ["featured"]
+    }
+  ]
+}
