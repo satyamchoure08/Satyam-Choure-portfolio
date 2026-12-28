@@ -1,0 +1,122 @@
+/* One small script. The browser does the scrolling; this only glides a few layers after it.
+   Rules: write transform and opacity only, measure only on resize, sleep when nothing moves. */
+(() => {
+const D = document, R = D.documentElement, $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = () => innerWidth >= 900;
+const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, sm = v => (v = cl(v), v * v * (3 - 2 * v)), seg = (p, a, b) => cl((p - a) / (b - a));
+const out = v => 1 - Math.pow(1 - cl(v), 3);
+if (calm) R.classList.add('calm');
+
+/* ---- pictures: fetched and decoded before they reach the screen ---- */
+const ims = $$('.im'), save = navigator.connection && navigator.connection.saveData;
+const ready = b => { if (b._r) return b._r; const i = $('img', b); i.loading = 'eager';
+  return b._r = (i.decode ? i.decode() : Promise.resolve()).catch(() => new Promise(r => { if (i.complete) return r(); i.onload = i.onerror = r; })).then(() => b.classList.add('ok')); };
+const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); ready(e.target); } }), { rootMargin: '250% 100%' });
+const hero = $('.hero .im');
+ims.forEach(b => b !== hero && near.observe(b));
+const warm = async () => { if (save) return; let n = 0; const job = async () => { while (n < ims.length) await ready(ims[n++]); }; job(); job(); };
+
+/* ---- opening ---- */
+let seen = 0; try { seen = sessionStorage.getItem('o'); sessionStorage.setItem('o', 1); } catch (e) {}
+const t0 = performance.now();
+if (seen || calm || scrollY > 200) { R.classList.add('skip'); ready(hero).then(warm); }
+else Promise.race([Promise.all([ready(hero), D.fonts ? D.fonts.ready : 0]), new Promise(r => setTimeout(r, 1700))]).then(() => setTimeout(() => {
+  R.classList.add('go'); setTimeout(warm, 1200); }, Math.max(0, 500 - (performance.now() - t0))));
+
+/* ---- scenes ---- */
+const S = [];
+const scene = (el, tau, build) => { const s = { el, st: $('.st', el), tau, c: -1, l: -1, t: 0, on: false }; s.f = build(s); S.push(s); s.el._s = s; };
+let H = 1;
+const measure = () => { H = Math.max(1, R.scrollHeight - innerHeight);
+  S.forEach(s => s.m && s.m());
+  S.forEach(s => { s.top = s.el.getBoundingClientRect().top + scrollY; s.vh = s.st ? s.st.offsetHeight : innerHeight; s.len = Math.max(1, s.el.offsetHeight - s.vh); s.l = -1; });
+  H = Math.max(1, R.scrollHeight - innerHeight); kick(); };
+let run = 0, last = 0;
+const bar = $('.pg'), hd = $('.hd'), dock = $('.dk2'); let hs = null, ds = null;
+const aim = (s, y) => cl((y - s.top) / s.len);
+const tick = now => { const dt = Math.min(48, now - last), y = scrollY; last = now; let busy = 0;
+  const past = y > 60; if (past !== hs) hd.classList.toggle('s', hs = past);
+  const dk = y > innerHeight * .7 && y < H - 300; if (dk !== ds) dock.classList.toggle('s', ds = dk);
+  bar.style.transform = `scaleX(${(y / H).toFixed(4)})`;
+  for (const s of S) { if (!s.on) continue; s.t = aim(s, y); s.c += (s.t - s.c) * (1 - Math.exp(-dt / s.tau));
+    if (Math.abs(s.t - s.c) < .0003) s.c = s.t; else busy = 1;
+    if (s.c !== s.l) { s.l = s.c; s.f(s.c); } }
+  if (busy) requestAnimationFrame(tick); else run = 0; };
+const kick = () => { if (!run) { run = 1; last = performance.now(); requestAnimationFrame(tick); } };
+const see = new IntersectionObserver(es => { es.forEach(e => { const s = e.target._s; s.on = e.isIntersecting; e.target.classList.toggle('live', s.on);
+  if (s.on) { s.t = aim(s, scrollY); if (Math.abs(s.t - s.c) > .5 || s.c < 0) s.c = s.t; s.l = -1; } }); kick(); }, { rootMargin: '30% 0px' });
+
+if (!calm) {
+  $$('.wd').forEach(el => { const w = $$('span', el); el._n = -1;
+    scene(el, 60, s => { s.len = 1; return p => { const n = Math.round(p * w.length); if (n !== el._n) { w.forEach((x, i) => x.classList.toggle('y', i < n)); el._n = n; } }; });
+    const s = el._s; s.st = null; s.word = 1; });
+
+  $$('.sp-s').forEach(el => { const t = $$('.t', el), big = t[0], cap = $('.cap', el); let g = [];
+    scene(el, 130, s => { s.m = () => { const W = s.st.offsetWidth, V = s.st.offsetHeight, k = big.offsetWidth;
+        g = t.map(x => ({ dx: W / 2 - (x.offsetLeft + x.offsetWidth / 2), dy: V / 2 - (x.offsetTop + x.offsetHeight / 2), r: +(x.dataset.r || 0) })); g[0].k = Math.min(1, (wide() ? 330 : 176) / k * (wide() ? W / 1440 : W / 390)); };
+      return p => { const a = sm(seg(p, .06, .8));
+        big.style.transform = `scale(${(1 + (g[0].k - 1) * a).toFixed(4)})`;
+        for (let i = 1; i < t.length; i++) { const e = out(seg(p, .08 + i * .012, .74 + i * .012)), q = g[i];
+          t[i].style.transform = `translate3d(${(q.dx * (1 - e)).toFixed(1)}px,${(q.dy * (1 - e)).toFixed(1)}px,0) rotate(${(q.r * e).toFixed(2)}deg) scale(${(.55 + .45 * e).toFixed(3)})`; }
+        if (cap) cap.style.opacity = seg(p, .55, .75).toFixed(3); }; }); });
+
+  $$('.fl').forEach(el => { const fr = $$('.fr', el), im = fr.map(f => $('.im', f)), cs = $$('.c', el), b = $('.bar i', el), tg = $$('.tg', el), n = fr.length, fit = fr.map(f => f.classList.contains('fit')), fo = fr.map(f => (f.dataset.f || '.62,.4').split(',').map(Number)); let W = 1, V = 1, iw = [];
+    scene(el, 150, s => { s.m = () => { W = s.st.offsetWidth; V = !wide(); iw = im.map(x => x.offsetWidth); }; return p => { const q = cl(p * 1.1 - .04) * (n - 1), i = Math.min(n - 1, Math.floor(q)), u = q - i, a = i < n - 1 ? sm((u - .5) / .42) : 0;
+      for (let k = 0; k < n; k++) { const o = k === i ? 1 : k === i + 1 ? a : 0; fr[k].style.opacity = o.toFixed(3);
+        if (o) { const z = cl((q - k + .5) / 1.5); im[k].style.transform = fit[k] ? `translate3d(0,${((1 - sm((q - k + .5) / .5)) * 40).toFixed(1)}px,0) scale(${(.94 + .06 * z).toFixed(4)})` : V ? `translate3d(${cl(W / 2 - (fo[k][0] + (fo[k][1] - fo[k][0]) * z) * iw[k], W - iw[k], 0).toFixed(1)}px,0,0)` : `scale(${(.835 + .165 * z).toFixed(4)})`; }
+        const d = Math.abs(q - k), v = cl(1.75 - d * 3.6); cs[k].style.opacity = v.toFixed(3); if (v) cs[k].style.transform = `translate3d(0,${((k - q) * 46).toFixed(1)}px,0)`; if (tg[k]) tg[k].style.opacity = v.toFixed(3); }
+      b.style.transform = `scaleX(${p.toFixed(4)})`; }; }); });
+
+  $$('.rl').forEach(el => { const tk = $('.tk', el); let d = 0;
+    scene(el, 120, s => { s.m = () => { if (!wide()) { el.style.height = ''; tk.style.transform = ''; d = 0; return; } d = Math.max(0, tk.scrollWidth - innerWidth); el.style.height = (s.st.offsetHeight + d) + 'px'; };
+      return p => { if (d) tk.style.transform = `translate3d(${(-p * d).toFixed(1)}px,0,0)`; }; }); });
+
+  $$('.pc').forEach(el => { const ly = $$('.ly', el), tx = $$('.tx h2', el), lb = $$('.lb', el);
+    scene(el, 150, () => p => { const r = sm(seg(p, 0, .24)), z = sm(seg(p, .27, .47)), t = sm(seg(p, .7, .84));
+      const c = .74 + .26 * r + 1.5 * z; ly[0].style.transform = `translate3d(${(23 * z * c).toFixed(2)}%,${(25 * z * c).toFixed(2)}%,0) rotateX(${(54 * (1 - r)).toFixed(2)}deg) rotateZ(${(-24 * (1 - r)).toFixed(2)}deg) scale(${c.toFixed(4)})`; ly[0].style.opacity = (1 - seg(z, .42, .74)).toFixed(3);
+      ly[1].style.transform = `scale(${(.82 + .18 * z).toFixed(4)})`; ly[1].style.opacity = (seg(z, .58, .95) * (1 - t)).toFixed(3);
+      ly[2].style.transform = `scale(${(.94 + .06 * t).toFixed(4)})`; ly[2].style.opacity = t.toFixed(3);
+      lb.forEach((x, i) => { const v = seg(p, .47 + i * .025, .52 + i * .025) * (1 - seg(p, .66, .7)); x.style.opacity = v.toFixed(3); x.style.transform = `translate3d(0,${((1 - v) * 10).toFixed(1)}px,0)`; });
+      tx[0].style.opacity = (1 - seg(p, .27, .34)).toFixed(3); tx[1].style.opacity = (seg(p, .4, .48) * (1 - seg(p, .7, .76))).toFixed(3); tx[2].style.opacity = seg(p, .78, .86).toFixed(3); }); });
+}
+S.forEach(s => see.observe(s.el));
+/* words use the place of the text itself, not a pinned stage */
+const base = measure; const all = () => { base(); S.forEach(s => { if (s.word) { s.top = s.el.getBoundingClientRect().top + scrollY - innerHeight * .82; s.len = innerHeight * .5; } }); kick(); };
+addEventListener('scroll', kick, { passive: true });
+let pw = 0, pt; const re = () => { clearTimeout(pt); pt = setTimeout(all, 120); };
+addEventListener('resize', () => { if (innerWidth !== pw) { pw = innerWidth; re(); } });
+new ResizeObserver(re).observe(D.body); pw = innerWidth; all(); if (D.fonts) D.fonts.ready.then(all);
+
+/* ---- arrive / sleep ---- */
+const inv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-v'); inv.unobserve(e.target); } }), { rootMargin: '0px 0px -8%' });
+$$('.rv').forEach(e => inv.observe(e));
+const mv = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+$$('.mq').forEach(e => mv.observe(e));
+
+/* ---- roof map ---- */
+$$('.rf').forEach(rf => { const z = $('.z', rf), v = $('.v', rf), li = $$('li button', rf), dots = $$('.dot', rf); let cur = -1, pan = 0;
+  const go = i => { cur = i; const W = v.offsetWidth, h = v.offsetHeight, w = z.offsetWidth; const on = i >= 0; rf.classList.toggle('zoom', on);
+    [...li].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); dots.forEach((b, k) => b.classList.toggle('a', k === i));
+    if (!on) { z.style.transform = `translate3d(${(-(w - W) / 2).toFixed(1)}px,0,0)`; return; }
+    const k = 1.9, x = dots[i].dataset.x * w, y = dots[i].dataset.y * h; z.style.transform = `translate3d(${cl(W / 2 - x * k, W - w * k, 0).toFixed(1)}px,${cl(h / 2 - y * k, h - h * k, 0).toFixed(1)}px,0) scale(${k})`; };
+  [li, dots].forEach(a => a.forEach((b, i) => b.onclick = () => { go(cur === i ? -1 : i); if (!wide() && a === li) v.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); })); go(-1); addEventListener('resize', () => go(cur)); });
+
+/* ---- turn a flat ---- */
+$$('.tn').forEach(t => { const im = $$('.v .im', t); let f = 0, s = 0; const go = () => { im.forEach((x, i) => x.classList.toggle('a', i === f * 2 + s)); $$('[data-f]', t).forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === f)); $$('[data-s]', t).forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === s)); };
+  $$('[data-f]', t).forEach(b => b.onclick = () => { f = +b.dataset.f; go(); }); $$('[data-s]', t).forEach(b => b.onclick = () => { s = +b.dataset.s; go(); }); go(); });
+
+/* ---- loan sum ---- */
+$$('.em').forEach(e => { const r = $$('input', e), o = $('output', e), q = $$('b', e); const go = () => { const P = r[0].value * 1e5 * (1 - r[1].value / 100), n = r[2].value * 12, i = r[3].value / 1200, m = i ? P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1) : P / n;
+    q[0].textContent = '₹' + r[0].value + ' lakh'; q[1].textContent = r[1].value + '%'; q[2].textContent = r[2].value + ' years'; q[3].textContent = (+r[3].value).toFixed(1) + '%'; o.textContent = '₹' + Math.round(m).toLocaleString('en-IN'); }; r.forEach(x => x.oninput = go); go(); });
+
+/* ---- pictures, full screen ---- */
+const dg = $('dialog'); if (dg) { const im = $('img', dg), tx = $('p', dg); let L = [], n = 0; const show = i => { n = (i + L.length) % L.length; im.src = L[n].f; im.alt = tx.textContent = L[n].t; };
+  const from = $$('[data-full]'); from.forEach(b => b.onclick = () => { const g = b.dataset.g || 'g'; L = from.filter(x => (x.dataset.g || 'g') === g).map(x => ({ f: x.dataset.full, t: x.dataset.t })); show(from.filter(x => (x.dataset.g || 'g') === g).indexOf(b)); dg.showModal(); });
+  $$('[data-go]', dg).forEach(b => b.onclick = () => show(n + +b.dataset.go)); $('[data-x]', dg).onclick = () => dg.close(); dg.onclick = e => { if (e.target === dg) dg.close(); };
+  dg.onkeydown = e => { if (e.key === 'ArrowRight') show(n + 1); if (e.key === 'ArrowLeft') show(n - 1); }; let x0 = 0; im.ontouchstart = e => x0 = e.touches[0].clientX; im.ontouchend = e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(n + (d < 0 ? 1 : -1)); }; }
+
+/* ---- message builder: nothing is stored or sent from here, WhatsApp opens with the text ready ---- */
+$$('.fm').forEach(f => { const m = $('.msg', f), a = $('.btn', f), nm = $('input', f), sets = $$('fieldset[data-l]', f); const go = () => { let t = f.dataset.hi; if (nm.value.trim()) t += `\nMy name is ${nm.value.trim()}.`;
+    sets.forEach(s => { const c = $('[aria-pressed=true]', s); if (c) t += `\n${s.dataset.l}: ${c.textContent}`; }); m.textContent = t; a.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(t)}`; };
+  sets.forEach(s => $$('.chip', s).forEach(c => c.onclick = () => { const on = c.getAttribute('aria-pressed') === 'true'; $$('.chip', s).forEach(x => x.setAttribute('aria-pressed', 'false')); c.setAttribute('aria-pressed', !on); go(); })); nm.oninput = go; go(); });
+})();
