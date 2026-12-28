@@ -39,25 +39,29 @@ buyB:{en:{b20:"up to ₹20 lakh",b40:"up to ₹40 lakh",b60:"up to ₹60 lakh",b
 when:{en:{now:"This week",m:"This month",n:"Next month",look:"Just looking"},hi:{now:"इसी हफ़्ते",m:"इसी महीने",n:"अगले महीने",look:"अभी बस देख रहे हैं"}}};
 var S={
 en:{rent:["I want to rent ","@type"," ","@area",", ","@who",", ","@rentB","."],buy:["I want to buy ","@type"," ","@area",", ","@buyB","."],let:["I have ","@type"," ","@own"," to give on rent."],sell:["I have ","@type"," ","@own"," to sell."]},
-hi:{rent:["मुझे ","@area"," ","@who"," ","@type"," किराये पर चाहिए, ","@rentB","।"],buy:["मुझे ","@area"," ","@type"," खरीदने के लिए चाहिए, ","@buyB","।"],let:["मुझे ","@own"," अपनी प्रॉपर्टी (","@type",") किराये पर देनी है।"],sell:["मुझे ","@own"," अपनी प्रॉपर्टी (","@type",") बेचनी है।"]}};
+hi:{rent:["मुझे ","@area"," ","@who"," ","@type"," किराये पर चाहिए, ","@rentB","।"],buy:["मुझे ","@area"," ","@type"," खरीदने के लिए चाहिए, ","@buyB","।"],let:["मुझे ","@own"," ","@type"," किराये पर ","#देन"," है।"],sell:["मुझे ","@own"," ","@type"," ","#बेचन"," है।"]}};
 var skip={rent:["plot"],buy:["room"],let:[],sell:["room"]};
 var st={lang:"en",mode:"rent",type:"room",area:"bh",who:"me",rentB:"a6",buyB:"b40",when:"m"};
 try{if(localStorage.getItem("aadesh-lang")==="hi")st.lang="hi"}catch(e){}
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var line=$("#line"),modes=$("#modes"),wh=$("#wh"),nm=$("#nm");
 var meas=document.createElement("span");meas.className="meas";meas.setAttribute("aria-hidden","true");
-function fit(s){meas.textContent=s.options[s.selectedIndex].text;line.appendChild(meas);var w=Math.ceil(meas.getBoundingClientRect().width);line.removeChild(meas);s.style.width="min(100%,"+(w+1)+"px)"}
+function fit(s){meas.textContent=s.options[s.selectedIndex].text;line.appendChild(meas);var w=Math.ceil(meas.getBoundingClientRect().width);line.removeChild(meas);s.style.width=Math.min(w+1,line.clientWidth-12)+"px"}
 var LAB={en:{type:"Property type",area:"Area",own:"Area",who:"Who is it for",rentB:"Budget",buyB:"Budget"},hi:{type:"प्रॉपर्टी",area:"इलाका",own:"इलाका",who:"किसके लिए",rentB:"बजट",buyB:"बजट"}};
 function opts(sel,map,val,no){sel.textContent="";Object.keys(map).forEach(function(k){if(no&&no.indexOf(k)>-1)return;var o=document.createElement("option");o.value=k;o.textContent=map[k];if(k===val)o.selected=true;sel.appendChild(o)})}
+function verb(p){return p.slice(1)+(st.type==="shop"?"ी":"ा")}
 function key(k){return k==="own"?"area":k}
 function drawLine(){
   if(skip[st.mode].indexOf(st.type)>-1)st.type="flat";
   line.textContent="";
+  var last=null,vn=null,vp;
   S[st.lang][st.mode].forEach(function(p){
-    if(p[0]!=="@"){line.appendChild(document.createTextNode(p));return}
+    if(p[0]==="#"){vp=p;vn=document.createTextNode(verb(p));line.appendChild(vn);last=null;return}
+    if(p[0]!=="@"){var m=last&&/^[,.।)]+/.exec(p);if(m){last.appendChild(document.createTextNode(m[0]));p=p.slice(m[0].length)}if(p)line.appendChild(document.createTextNode(p));last=null;return}
     var k=p.slice(1),s=document.createElement("select");s.setAttribute("aria-label",LAB[st.lang][k]);s.dataset.k=k;
-    opts(s,O[k][st.lang],st[key(k)],k==="type"?skip[st.mode]:null);line.appendChild(s);
-    s.addEventListener("change",function(){st[key(k)]=s.value;fit(s)});
+    opts(s,O[k][st.lang],st[key(k)],k==="type"?skip[st.mode]:null);
+    last=document.createElement("span");last.className="kp";last.appendChild(s);line.appendChild(last);
+    s.addEventListener("change",function(){st[key(k)]=s.value;fit(s);if(vn)vn.nodeValue=verb(vp)});
   });
   Array.prototype.forEach.call(line.querySelectorAll("select"),fit);
 }
@@ -68,7 +72,7 @@ function drawModes(){
     i.type="radio";i.name="mode";i.value=k;i.checked=k===st.mode;s.textContent=O.mode[st.lang][k];
     i.addEventListener("change",function(){st.mode=k;drawLine()});l.appendChild(i);l.appendChild(s);modes.appendChild(l)});
 }
-function sentence(){return S[st.lang][st.mode].map(function(p){return p[0]==="@"?O[p.slice(1)][st.lang][st[key(p.slice(1))]]:p}).join("")}
+function sentence(){return S[st.lang][st.mode].map(function(p){return p[0]==="@"?O[p.slice(1)][st.lang][st[key(p.slice(1))]]:p[0]==="#"?verb(p):p}).join("")}
 function openNow(){var d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),h=d.getHours();return h>=9&&h<19}
 function draw(){
   var t=T[st.lang];document.documentElement.lang=st.lang;
