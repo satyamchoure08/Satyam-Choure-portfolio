@@ -67,7 +67,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-l
 .note{margin-top:clamp(22px,3vw,34px);font-size:.9rem;color:var(--muted);max-width:70ch}
 
 /* ---------- header ---------- */
-.top{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.top{position:fixed;inset:0 0 auto;z-index:50;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
 .top.is-stuck{border-bottom-color:var(--line);background:color-mix(in srgb,var(--paper) 96%,transparent)}
 .top__in{width:min(1240px,100%);margin-inline:auto;padding:0 var(--pad);height:70px;display:flex;align-items:center;gap:clamp(12px,3vw,40px)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}

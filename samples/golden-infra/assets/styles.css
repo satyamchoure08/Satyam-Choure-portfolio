@@ -61,7 +61,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-l
 .src{font-family:var(--disp);font-size:.74rem;color:var(--muted);margin-top:14px;max-width:70ch;line-height:1.5}
 
 /* header */
-.top{position:fixed;inset:0 0 auto;z-index:50;background:rgba(23,18,15,.9);color:var(--sand);backdrop-filter:blur(10px);transition:background .3s}
+.top{position:fixed;inset:0 0 auto;z-index:50;background:rgb(23,18,15);color:var(--sand);transition:background .3s}
 .top.is-stuck{background:rgba(23,18,15,.98);border-bottom:1px solid rgba(168,127,69,.35)}
 .top__in{width:min(1280px,100%);margin-inline:auto;padding:0 var(--pad);height:64px;display:flex;align-items:center;gap:clamp(12px,3vw,36px)}
 .mark{display:flex;flex-direction:column;text-decoration:none;line-height:1.1;flex:none}
@@ -101,7 +101,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-l
 .hero__scrim{position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(23,18,15,.72) 0%,rgba(23,18,15,.25) 32%,rgba(23,18,15,.55) 68%,rgba(23,18,15,.93) 100%)}
 .hero__in{position:relative;z-index:1;padding-block:clamp(110px,16vh,190px) clamp(28px,5vh,54px);width:min(1280px,100%)}
-.tagline{font-family:var(--disp);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#F4EAD6;display:inline-flex;flex-wrap:wrap;gap:9px;align-items:center;background:rgba(18,13,10,.62);backdrop-filter:blur(3px);padding:8px 13px;border:1px solid rgba(237,228,211,.18)}
+.tagline{font-family:var(--disp);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#F4EAD6;display:inline-flex;flex-wrap:wrap;gap:9px;align-items:center;background:rgba(18,13,10,.74);padding:8px 13px;border:1px solid rgba(237,228,211,.18)}
 .tagline i{color:var(--gold);font-style:normal}
 .h1{margin-top:.5em;max-width:20ch}
 .hero__sub{font-family:var(--serif);font-size:clamp(1rem,1.5vw,1.28rem);color:#E4DAC6;max-width:52ch;margin-top:1em}
@@ -323,7 +323,7 @@ body.lb-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.lb,.lb__tab,.lb__close,.lb__thumb,.lb__cell img{transition:none}}
 
 /* motion */
-.js [data-r]{opacity:0;will-change:transform,opacity}
+.js [data-r]{opacity:0}
 .js [data-r="up"]{transform:translateY(24px)}
 .js [data-r="left"]{transform:translateX(-18px)}
 .js [data-r].in{opacity:1;transform:none;transition:opacity .65s ease,transform .85s cubic-bezier(.2,.7,.2,1)}

@@ -53,7 +53,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-l
 .link svg{width:13px;height:13px}
 
 /* header */
-.top{position:fixed;inset:0 0 auto;z-index:50;background:rgba(15,27,34,.9);color:var(--chalk);backdrop-filter:blur(10px);transition:background .3s}
+.top{position:fixed;inset:0 0 auto;z-index:50;background:rgb(15,27,34);color:var(--chalk);transition:background .3s}
 .top.is-stuck{background:rgba(15,27,34,.98);border-bottom:1px solid rgba(185,120,74,.4)}
 .top__in{width:min(1240px,100%);margin-inline:auto;padding:0 var(--pad);height:66px;display:flex;align-items:center;gap:clamp(12px,3vw,34px)}
 .mark{display:flex;flex-direction:column;text-decoration:none;line-height:1.05;flex:none}
@@ -272,7 +272,7 @@ body.lb-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.lb,.lb__tab,.lb__close,.lb__thumb,.lb__cell img{transition:none}}
 
 /* motion */
-.js [data-r]{opacity:0;will-change:transform,opacity}
+.js [data-r]{opacity:0}
 .js [data-r="up"]{transform:translateY(20px)}
 .js [data-r="arch"]{opacity:1;transform:none}
 .js [data-r="arch"] img{clip-path:inset(100% 0 0 0);transition:clip-path 1.05s cubic-bezier(.2,.7,.2,1)}
