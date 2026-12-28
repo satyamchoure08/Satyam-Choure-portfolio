@@ -16,6 +16,11 @@
   function drawn(im, fn) { if (im.decode) im.decode().then(fn, fn); else fn(); }
   function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 
+  /* How much this device can take. 0 = everything, 1 = lighter drawing, 2 = simple fade between four pictures.
+     It is set here from what the browser reports, and raised by itself if the opening cannot keep up while scrolling. */
+  var net = w.navigator.connection || {}, tier = 0;
+  if (net.saveData || /(^|-)(2g|3g)$/.test(net.effectiveType || '') || (w.navigator.deviceMemory || 8) <= 2 || (w.navigator.hardwareConcurrency || 8) <= 2) tier = 2;
+
   var vw = 0, vh = 0, sy = 0, scenes = [], lenis = null, movedAt = 0;
   if (!reduce && w.Lenis && w.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     try { lenis = new w.Lenis({ lerp: 0.115, anchors: true }); } catch (e) { lenis = null; }
@@ -31,12 +36,35 @@
       d: { n: 63, step: 2, x: 64, y: 200, w: 1376, h: 1560, dir: 'seq/d/', last: 'seq/d-last.webp', name: 'img/zari.webp', nameW: 1085, nameX: 752, nameY: 1150 },
       m: { n: 42, step: 3, x: 64, y: 0, w: 1376, h: 2560, dir: 'seq/m/', last: 'seq/m-last.webp', name: 'img/zari-m.webp', nameW: 1010, nameX: 752, nameY: 1175 }
     };
-    var set = null, top = 0, range = 1, sw = 0, sh = 0, dpr = 1, ps = -1, shown = null, dirty = true, phone = false, panelW = 0;
+    var set = null, top = 0, range = 1, sw = 0, sh = 0, dpr = 1, ps = -1, shown = null, dirty = true, phone = false, panelW = 0, slow = 0, count = 0, drew = 0, V = '?v=2';
+    var KEYS = [0, 44, 84, 124];
 
     function start(k) {
       var c = SETS[k];
       if (c.blob) return c;
-      c.blob = []; c.bmp = []; c.busy = []; c.keep = [];
+      c.blob = []; c.bmp = []; c.busy = []; c.keep = []; c.key = [];
+      c.nameImg = new Image(); c.nameImg.onload = function () { drawn(c.nameImg, function () { c.nameOk = true; dirty = true; }); }; c.nameImg.src = c.name + V;
+      if (tier > 1) simple(c, k); else frames(c, k);
+      return c;
+    }
+    // weak devices: four plain pictures, no frames
+    function simple(c, k) {
+      if (c.simple) return; c.simple = true;
+      function get(i) { var im = new Image(); im.onload = function () { drawn(im, function () { c.key[i] = im; dirty = true; }); }; im.src = 'seq/' + k + '-k' + i + '.webp'; }
+      get(0); wake(function () { get(1); get(2); get(3); });
+    }
+    // nothing more is downloaded until the visitor makes a first move
+    var moved = false, waiting = [];
+    function wake(fn) { if (moved || w.scrollY > 4) fn(); else waiting.push(fn); }
+    function go() { if (moved) return; moved = true; waiting.forEach(function (f) { f(); }); waiting = []; }
+    ['scroll', 'wheel', 'touchstart', 'pointermove', 'keydown'].forEach(function (n) { w.addEventListener(n, go, { passive: true, once: true }); });
+    function drop() {
+      // step down for good on this visit
+      tier++; slow = count = 0; dirty = true;
+      if (tier > 1) simple(set, phone ? 'm' : 'd');
+      size();
+    }
+    function frames(c, k) {
       var order = [], seen = {}, i, s;
       function add(j) { if (j >= 0 && j < c.n && !seen[j]) { seen[j] = 1; order.push(j); } }
       for (i = 0; i < 4; i++) add(i);
@@ -45,20 +73,19 @@
       c.keep[c.n - 1] = 1;
       var at = 0;
       function next() {
-        if (at >= order.length) return;
+        if (at >= order.length || tier > 1) return;
         var j = order[at++];
-        fetch(c.dir + (j < 10 ? '0' : '') + j + '.avif').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        fetch(c.dir + (j < 10 ? '0' : '') + j + '.avif' + V).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
           c.blob[j] = b;
           if (c.keep[j] || j < 5) decode(c, j);
         }).catch(function () {
-          return new Promise(function (ok) { var im = new Image(); im.onload = function () { c.bmp[j] = im; c.keep[j] = 1; dirty = true; ok(); }; im.onerror = ok; im.src = c.dir + (j < 10 ? '0' : '') + j + '.avif'; });
-        }).then(next);
+          return new Promise(function (ok) { var im = new Image(); im.onload = function () { c.bmp[j] = im; c.keep[j] = 1; dirty = true; ok(); }; im.onerror = function () { if (j === 0 && tier < 2) { tier = 1; drop(); } ok(); }; im.src = c.dir + (j < 10 ? '0' : '') + j + '.avif' + V; });
+        }).then(function () { if (moved || w.scrollY > 4) next(); });
       }
-      for (i = 0; i < 6; i++) next();
-      c.nameImg = new Image(); c.nameImg.onload = function () { drawn(c.nameImg, function () { c.nameOk = true; dirty = true; }); }; c.nameImg.src = c.name;
+      next();
+      wake(function () { for (i = 0; i < 6; i++) next(); });
       c.lastImg = new Image(); c.lastImg.onload = function () { drawn(c.lastImg, function () { c.lastOk = true; dirty = true; }); };
-      setTimeout(function () { c.lastImg.src = c.last; }, 600);
-      return c;
+      wake(function () { setTimeout(function () { c.lastImg.src = c.last; }, 600); });
     }
     function decode(c, j) {
       if (c.bmp[j] || c.busy[j] || !c.blob[j]) return;
@@ -68,8 +95,9 @@
       else viaImg(c, j, done);
     }
     function viaImg(c, j, done) {
+      if (j === 0 && c.failed) return;
       var im = new Image(), url = URL.createObjectURL(c.blob[j]);
-      im.onload = function () { done(im); }; im.onerror = function () { c.busy[j] = 2; }; im.src = url;
+      im.onload = function () { done(im); }; im.onerror = function () { c.busy[j] = 2; if (j === 0 && tier < 2) { c.failed = true; tier = 1; drop(); } }; im.src = url;
     }
     function tend(c, i) {
       for (var j = Math.max(0, i - 5); j <= Math.min(c.n - 1, i + 7); j++) decode(c, j);
@@ -107,13 +135,17 @@
       return { s: s, x: ox, y: oy, edge: edge };
     }
     function draw(f, p) {
-      var c = set, i = f / c.step, i0 = Math.min(c.n - 1, Math.floor(i)), a = i - i0, cam = camera(p), A = c.bmp[i0], B = c.bmp[Math.min(c.n - 1, i0 + 1)], D = dpr;
+      var c = set, i = f / c.step, i0 = Math.min(c.n - 1, Math.floor(i)), a = i - i0, cam = camera(p), A = c.bmp[i0], B = c.bmp[Math.min(c.n - 1, i0 + 1)], D = dpr, q = 0, lite = tier > 1 && c.key[0];
+      if (lite) {
+        while (q < 2 && f > KEYS[q + 1]) q++;
+        A = c.key[q] || c.key[0]; B = c.key[q + 1]; a = ease(((f - KEYS[q]) / (KEYS[q + 1] - KEYS[q]) - 0.2) / 0.6);
+      } else if (tier) { if (a > 0.5 && B) { i0 = Math.min(c.n - 1, i0 + 1); A = B; } a = 0; }
       if (!A) { var k = closest(c, i0); if (k < 0) return false; A = c.bmp[k]; B = null; }
       cx.setTransform(D, 0, 0, D, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.imageSmoothingQuality = 'high';
-      var follow = B ? 1 - ease((f - 18) / 8) : 0;
-      put(A, i0 * c.step, 1); if (B && a > 0.02 && i0 < c.n - 1) put(B, (i0 + 1) * c.step, a);
+      var follow = lite || !B ? 0 : 1 - ease((f - 18) / 8);
+      if (!(lite && a > 0.99 && B)) put(A, i0 * c.step, 1); if (B && a > 0.02 && (lite || i0 < c.n - 1)) put(B, (i0 + 1) * c.step, a);
       cx.setTransform(D, 0, 0, D, 0, 0); cx.globalAlpha = 1;
-      if (c.lastOk && f > TOTAL - 1.5) { cx.globalAlpha = clamp((f - TOTAL + 1.5) / 1.4); cx.drawImage(c.lastImg, cam.x, cam.y, c.w * cam.s, c.h * cam.s); cx.globalAlpha = 1; }
+      if (!lite && c.lastOk && f > TOTAL - 1.5) { cx.globalAlpha = clamp((f - TOTAL + 1.5) / 1.4); cx.drawImage(c.lastImg, cam.x, cam.y, c.w * cam.s, c.h * cam.s); cx.globalAlpha = 1; }
       var light = ease((p - 0.03) / 0.36);
       if (light < 0.995) {
         cx.globalCompositeOperation = 'multiply';
@@ -124,6 +156,7 @@
         var mm = at(f), z = c.nameW / c.nameImg.width;
         cx.setTransform(D * cam.s, 0, 0, D * cam.s, D * (cam.x - c.x * cam.s), D * (cam.y - c.y * cam.s));
         cx.transform(mm[0], mm[1], -mm[1], mm[0], mm[2], mm[3]);
+        if (lite) cx.globalAlpha = q ? 0 : 1 - a;
         cx.drawImage(c.nameImg, c.nameX - c.nameW / 2, c.nameY - z * c.nameImg.height / 2, c.nameW, z * c.nameImg.height);
       }
       return true;
@@ -139,27 +172,39 @@
       }
     }
     function at(f) { var i = Math.floor(f), m0 = cloth[Math.min(TOTAL, i)], m1 = cloth[Math.min(TOTAL, i + 1)], q = f - i; return [lerp(m0[0], m1[0], q), lerp(m0[1], m1[1], q), lerp(m0[2], m1[2], q), lerp(m0[3], m1[3], q)]; }
+    function size() {
+      // the canvas never holds more pixels than the frames can fill
+      var most = tier ? (phone ? 0.42e6 : 1.1e6) : (phone ? 0.9e6 : 2e6);
+      dpr = Math.min(2, w.devicePixelRatio || 1, Math.sqrt(most / Math.max(1, sw * sh)));
+      var W = Math.round(sw * dpr), H = Math.round(sh * dpr);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      shown = null; dirty = true;
+    }
     scenes.push({
       measure: function () {
         phone = small.matches; sw = stage.clientWidth; sh = stage.clientHeight; top = pageTop(el); range = Math.max(1, el.offsetHeight - sh);
-        dpr = Math.min(2, w.devicePixelRatio || 1); set = start(phone ? 'm' : 'd'); panelW = phone ? 0 : panel.offsetWidth;
-        var W = Math.round(sw * dpr), H = Math.round(sh * dpr);
-        if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-        shown = null; dirty = true;
+        set = start(phone ? 'm' : 'd'); if (tier > 1) simple(set, phone ? 'm' : 'd'); panelW = phone ? 0 : panel.offsetWidth;
+        size();
       },
       update: function (now, dt) {
         if (sy > top + range + sh * 1.05) return;
         var p = clamp((sy - top) / range);
+        // only frames drawn while the page is really moving are counted
+        if (tier < 2 && !reduce && moved && now - movedAt < 120 && p > 0.02 && p < 0.98) {
+          count++; if (dt > 34) slow++;
+          if (count >= 24) { if (slow > 11) { drop(); } else slow = count = 0; }
+        }
         if (reduce) p = p > 0.12 ? 1 : 0;
         ps = ps < 0 || reduce ? p : near(ps, p, dt, 95);
         if (Math.abs(p - ps) < 0.0004) ps = p;
         // before anyone scrolls the cloth sways a little, as it did in the video
-        var sway = reduce ? 0 : (1 - ease(ps / 0.06)) * 3.4 * (1 - Math.cos(now / 1500));
+        var sway = reduce || tier ? 0 : (1 - ease(ps / 0.06)) * 3.4 * (1 - Math.cos(now / 1500));
         var f = clamp(frameAt(ps) + sway, 0, TOTAL);
         // when the page stops, settle on one sharp frame
         if (!sway && ps === p) f = near(shown ? shown.f : f, Math.round(f / set.step) * set.step, dt, 110);
-        tend(set, Math.round(f / set.step));
-        if (dirty || !shown || Math.abs(shown.f - f) > 0.012 || shown.p !== ps) {
+        if (tier < 2) tend(set, Math.round(f / set.step));
+        if (dirty || !shown || ((Math.abs(shown.f - f) > 0.012 || shown.p !== ps) && !(sway && ps === 0 && now - drew < 30))) {
+          drew = now;
           if (draw(f, ps)) { shown = { f: f, p: ps }; dirty = false; if (!el.classList.contains('is-live')) el.classList.add('is-live'); }
         }
         var out = ease(ps / 0.13); intro.style.opacity = 1 - out; intro.style.transform = 'translate3d(0,' + (out * 70).toFixed(1) + 'px,0)'; intro.style.visibility = out > 0.99 ? 'hidden' : '';
@@ -322,7 +367,7 @@
     var wins = $$('[data-bw]', el).map(function (b) { return { b: b, z: 1 }; }), order = [1, 0, 2], total = S.brides || 12, next = 4, turn = 0, ready = {};
     var quote = $('[data-quote]', el), quotes = S.quotes || [], qi = 0, changes = 0, top = 0, range = 1, N = 0, idle = 0, paused = reduce, loaded = false, lastAt = 0;
     var btn = $('[data-pause]', el);
-    function src(n) { return 'img/bride-' + (n < 10 ? '0' : '') + n + '.webp'; }
+    function src(n) { return 'img/bride-' + (n < 10 ? '0' : '') + n + (small.matches || tier > 1 ? '-s' : '') + '.webp'; }
     function load() { if (loaded) return; loaded = true; for (var n = 1; n <= total; n++) (function (n) { var i = new Image(); i.onload = function () { ready[n] = i; }; i.src = src(n); })(n); }
     function pick(n) { var tries = 0; while (!ready[n] && tries++ < total) n = n % total + 1; return ready[n] ? n : 0; }
     function put(win, n) {
