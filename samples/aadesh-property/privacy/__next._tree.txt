@@ -1,0 +1,8 @@
+:HL["/Satyam-Choure-portfolio/samples/aadesh-property/_next/static/chunks/04-78iruodobe.css","style"]
+:HL["/Satyam-Choure-portfolio/samples/aadesh-property/_next/static/media/geist_mono_var.p.1t7tphccnfzmb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Satyam-Choure-portfolio/samples/aadesh-property/_next/static/media/geist_var-s.p.20f3xrkj613ah.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Satyam-Choure-portfolio/samples/aadesh-property/_next/static/media/instrument_serif-s.p.3_vslfxq_--4i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Satyam-Choure-portfolio/samples/aadesh-property/_next/static/media/instrument_serif_italic-s.p.1bk2-9tco4m7m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
+0:{"b":"YxPKxGBtEZKQXnAFJSK40","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
