@@ -31,10 +31,12 @@ const measure = () => { H = Math.max(1, R.scrollHeight - innerHeight);
   S.forEach(s => s.m && s.m());
   S.forEach(s => { s.top = s.el.getBoundingClientRect().top + scrollY; s.vh = s.st ? s.st.offsetHeight : innerHeight; s.len = Math.max(1, s.el.offsetHeight - s.vh); s.l = -1; });
   H = Math.max(1, R.scrollHeight - innerHeight); kick(); };
-let run = 0, last = 0;
+let run = 0, last = 0, fc = 0, slow = 0;
 const bar = $('.pg'), hd = $('.hd'), dock = $('.dk2'); let hs = null, ds = null;
 const aim = (s, y) => cl((y - s.top) / s.len);
-const tick = now => { const dt = Math.min(48, now - last), y = scrollY; last = now; let busy = 0;
+const tick = now => { const raw = now - last, dt = Math.min(48, raw), y = scrollY; last = now; let busy = 0;
+  /* a phone that keeps missing frames gets the lighter set */
+  if (raw > 42 && raw < 400) slow++; if (++fc === 90) { if (slow > 27) R.classList.add('lite'); fc = slow = 0; }
   const past = y > 60; if (past !== hs) hd.classList.toggle('s', hs = past);
   const dk = y > innerHeight * .7 && y < H - 300; if (dk !== ds) dock.classList.toggle('s', ds = dk);
   bar.style.transform = `scaleX(${(y / H).toFixed(4)})`;
@@ -88,8 +90,6 @@ addEventListener('resize', () => { if (innerWidth !== pw) { pw = innerWidth; re(
 new ResizeObserver(re).observe(D.body); pw = innerWidth; all(); if (D.fonts) D.fonts.ready.then(all);
 
 /* ---- arrive / sleep ---- */
-const inv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-v'); inv.unobserve(e.target); } }), { rootMargin: '0px 0px -8%' });
-$$('.rv').forEach(e => inv.observe(e));
 const mv = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
 $$('.mq').forEach(e => mv.observe(e));
 
@@ -106,17 +106,27 @@ $$('.tn').forEach(t => { const im = $$('.v .im', t); let f = 0, s = 0; const go 
   $$('[data-f]', t).forEach(b => b.onclick = () => { f = +b.dataset.f; go(); }); $$('[data-s]', t).forEach(b => b.onclick = () => { s = +b.dataset.s; go(); }); go(); });
 
 /* ---- loan sum ---- */
-$$('.em').forEach(e => { const r = $$('input', e), o = $('output', e), q = $$('b', e); const go = () => { const P = r[0].value * 1e5 * (1 - r[1].value / 100), n = r[2].value * 12, i = r[3].value / 1200, m = i ? P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1) : P / n;
-    q[0].textContent = '₹' + r[0].value + ' lakh'; q[1].textContent = r[1].value + '%'; q[2].textContent = r[2].value + ' years'; q[3].textContent = (+r[3].value).toFixed(1) + '%'; o.textContent = '₹' + Math.round(m).toLocaleString('en-IN'); }; r.forEach(x => x.oninput = go); go(); });
+$$('.em').forEach(e => { const r = $$('input', e), o = $('output', e), q = $$('b', e); r.forEach(x => { const w = D.createElement('x-r'), i = D.createElement('i'); x.replaceWith(w); w.append(i, x); x._f = i; });
+    let sh = ''; const put = t => { const k = t.replace(/\d/g, '0'); if (k !== sh) { sh = k; o.innerHTML = '<span class="vh"></span><span aria-hidden="true">' + t.replace(/\d/g, '<span class="od"><b>0</b><i>0\n1\n2\n3\n4\n5\n6\n7\n8\n9</i></span>') + '</span>'; o.offsetWidth; } o.firstChild.textContent = t; const g = $$('.od>i', o); [...t.replace(/\D/g, '')].forEach((c, n) => g[n].style.transform = `translate(0,${-c * 10}%)`); };
+    let val = '', up = calm; o._in = () => { up = true; setTimeout(() => put(val), 250); };
+    const go = () => { r.forEach(x => x._f.style.transform = `scaleX(${((x.value - x.min) / (x.max - x.min)).toFixed(4)})`); const P = r[0].value * 1e5 * (1 - r[1].value / 100), n = r[2].value * 12, i = r[3].value / 1200, m = i ? P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1) : P / n;
+    q[0].textContent = '₹' + r[0].value + ' lakh'; q[1].textContent = r[1].value + '%'; q[2].textContent = r[2].value + ' years'; q[3].textContent = (+r[3].value).toFixed(1) + '%'; val = '₹' + Math.round(m).toLocaleString('en-IN'); put(up ? val : val.replace(/\d/g, '0')); if (!up) o.firstChild.textContent = val; }; r.forEach(x => x.oninput = go); go(); });
 
 /* ---- pictures, full screen ---- */
-const dg = $('dialog'); if (dg) { const im = $('img', dg), tx = $('p', dg); let L = [], n = 0; const show = i => { n = (i + L.length) % L.length; im.src = L[n].f; im.alt = tx.textContent = L[n].t; };
-  const from = $$('[data-full]'); from.forEach(b => b.onclick = () => { const g = b.dataset.g || 'g'; L = from.filter(x => (x.dataset.g || 'g') === g).map(x => ({ f: x.dataset.full, t: x.dataset.t })); show(from.filter(x => (x.dataset.g || 'g') === g).indexOf(b)); dg.showModal(); });
-  $$('[data-go]', dg).forEach(b => b.onclick = () => show(n + +b.dataset.go)); $('[data-x]', dg).onclick = () => dg.close(); dg.onclick = e => { if (e.target === dg) dg.close(); };
-  dg.onkeydown = e => { if (e.key === 'ArrowRight') show(n + 1); if (e.key === 'ArrowLeft') show(n - 1); }; let x0 = 0; im.ontouchstart = e => x0 = e.touches[0].clientX; im.ontouchend = e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(n + (d < 0 ? 1 : -1)); }; }
+const dg = $('dialog'); if (dg) { const im = $('img', dg), tx = $('p', dg); let L = [], n = 0; const E = 'cubic-bezier(.16,1,.3,1)';
+  const show = (i, dir = 0, box = null) => { n = (i + L.length) % L.length; const k = n; im.style.opacity = 0; im.src = L[n].f; im.alt = tx.textContent = L[n].t;
+    (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (k !== n) return; im.style.opacity = ''; if (calm || !im.animate) return; let from = `translate3d(${dir * 70}px,0,0)`;
+      if (box) { const r = im.getBoundingClientRect(), a = im.naturalWidth / im.naturalHeight || 1, w = Math.min(r.width, r.height * a), s = Math.max(.12, box.width / w); from = `translate3d(${(box.left + box.width / 2 - r.left - r.width / 2).toFixed(1)}px,${(box.top + box.height / 2 - r.top - r.height / 2).toFixed(1)}px,0) scale(${s.toFixed(3)})`; }
+      im.animate([{ transform: from, opacity: box ? .6 : 0 }, { transform: 'none', opacity: 1 }], { duration: box ? 620 : 480, easing: E }); if (tx.animate) tx.animate([{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: E }); }); };
+  const from = $$('[data-full]'); from.forEach(b => b.onclick = () => { const g = b.dataset.g || 'g'; L = from.filter(x => (x.dataset.g || 'g') === g).map(x => ({ f: x.dataset.full, t: x.dataset.t })); const box = b.getBoundingClientRect(); dg.showModal(); show(from.filter(x => (x.dataset.g || 'g') === g).indexOf(b), 0, box); });
+  $$('[data-go]', dg).forEach(b => b.onclick = () => show(n + +b.dataset.go, +b.dataset.go)); const bye = () => { if (calm || !dg.animate) return dg.close(); dg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).onfinish = () => dg.close(); }; $('[data-x]', dg).onclick = bye; dg.onclick = e => { if (e.target === dg) bye(); };
+  dg.onkeydown = e => { if (e.key === 'ArrowRight') show(n + 1, 1); if (e.key === 'ArrowLeft') show(n - 1, -1); }; let x0 = 0; im.ontouchstart = e => x0 = e.touches[0].clientX; im.ontouchend = e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(n + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); }; }
 
 /* ---- message builder: nothing is stored or sent from here, WhatsApp opens with the text ready ---- */
-$$('.fm').forEach(f => { const m = $('.msg', f), a = $('.btn', f), nm = $('input', f), sets = $$('fieldset[data-l]', f); const go = () => { let t = f.dataset.hi; if (nm.value.trim()) t += `\nMy name is ${nm.value.trim()}.`;
-    sets.forEach(s => { const c = $('[aria-pressed=true]', s); if (c) t += `\n${s.dataset.l}: ${c.textContent}`; }); m.textContent = t; a.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(t)}`; };
-  sets.forEach(s => $$('.chip', s).forEach(c => c.onclick = () => { const on = c.getAttribute('aria-pressed') === 'true'; $$('.chip', s).forEach(x => x.setAttribute('aria-pressed', 'false')); c.setAttribute('aria-pressed', !on); go(); })); nm.oninput = go; go(); });
+$$('.fm').forEach(f => { const m = $('.msg', f), a = $('.btn', f), nm = $('input', f), sets = $$('fieldset[data-l]', f); let up = 0; const go = () => { let t = f.dataset.hi; if (nm.value.trim()) t += `\nMy name is ${nm.value.trim()}.`;
+    sets.forEach(s => { const c = $('[aria-pressed=true]', s); if (c) t += `\n${s.dataset.l}: ${c.textContent}`; }); sets.forEach(s => s.classList.toggle('ok', !!$('[aria-pressed=true]', s))); const full = sets.every(s => s.classList.contains('ok')); if (full !== a.classList.contains('rdy')) a.classList.toggle('rdy', full);
+    const T = t.split('\n'), h = m.offsetHeight; T.forEach((l, i) => { let x = m.children[i]; if (x && x.textContent === l) return; const fresh = !x; if (!x) { x = D.createElement('span'); m.append(x); } x.textContent = l; if (up && !calm && x.animate) x.animate([{ opacity: fresh ? 0 : .3, transform: `translate3d(${fresh ? 0 : 8}px,${fresh ? 10 : 0}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.16,1,.3,1)' }); }); while (m.children.length > T.length) m.lastChild.remove();
+    const dh = m.offsetHeight - h; if (up && dh && !calm && a.animate) a.animate([{ transform: `translate3d(0,${-dh}px,0)` }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.16,1,.3,1)' });
+    a.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(t)}`; };
+  sets.forEach(s => $$('.chip', s).forEach(c => c.onclick = () => { const on = c.getAttribute('aria-pressed') === 'true'; $$('.chip', s).forEach(x => x.setAttribute('aria-pressed', 'false')); c.setAttribute('aria-pressed', !on); go(); })); nm.oninput = go; go(); up = 1; });
 })();

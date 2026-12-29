@@ -1,0 +1,171 @@
+/* ================= TINY MOTION =================
+   Every small movement on the page. transform, opacity, scale and translate only, so the graphics chip does the work. */
+html{overflow-x:clip}
+:root{--e:cubic-bezier(.16,1,.3,1);--sp:cubic-bezier(.34,1.56,.64,1)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;overflow:clip;clip-path:inset(50%);white-space:nowrap}
+/* --- arriving: a = rise, an-l = from the left, an-p = pop, rw = row with a drawn line --- */
+@keyframes au{from{opacity:0;transform:translate(0,28px)}}
+@keyframes al{from{opacity:0;transform:translate(-20px,0)}}
+@keyframes ap{from{opacity:0;transform:scale(.7)}}
+@keyframes af{from{opacity:0;transform:translate(0,14px)}}
+@keyframes sx{from{transform:scaleX(0)}}
+@keyframes sy{from{transform:scaleY(0)}}
+@keyframes ad{from{opacity:0;transform:translate(0,-16px)}}
+.js .an{opacity:0}
+.js .an.in-v{opacity:1;animation:au .85s var(--e) backwards;animation-delay:calc(var(--i,0)*55ms)}
+.js .an-l.in-v{animation-name:al}
+.js .an-p.in-v{animation-name:ap;animation-duration:.6s;animation-timing-function:var(--sp)}
+.js .rw.in-v{animation-name:af}
+/* headings: each word comes up from behind a hidden edge */
+.hw{display:inline-block;overflow:hidden;overflow:clip;padding:.14em .1em .22em .08em;margin:-.14em -.1em -.22em -.08em;vertical-align:bottom}
+.hw>span{display:inline-block;transform-origin:0 100%}
+@keyframes hw{from{transform:translate(0,118%) rotate(6deg)}}
+.js .hl .hw>span{transform:translate(0,118%) rotate(6deg)}
+.js .hl.in-v .hw>span{transform:none;animation:hw 1s var(--e) backwards;animation-delay:calc(var(--i,0)*60ms)}
+/* quotes: word after word */
+.qw{display:inline-block}
+.js .ql .qw{opacity:0}
+.js .ql.in-v .qw{opacity:1;animation:qw .7s var(--e) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes qw{from{opacity:0;transform:translate(0,.45em)}}
+/* the big sentence: words also lift as they fill */
+.js .wd span{display:inline-block;transform:translate(0,.1em);transition:opacity .5s linear,transform .7s var(--e)}
+.js .wd span.y{transform:none}
+/* numbers roll into place like a meter */
+.dgs,.em output{position:relative} /* keeps the hidden copy of the number inside; without it the page grows sideways and phones flicker */
+.dg{display:inline-block;clip-path:inset(0 -.06em)}
+.dg>x-d{display:inline-block;position:relative}
+.dg>x-d::before{content:attr(data-b);position:absolute;left:0;right:0;bottom:100%;white-space:pre;text-align:center}
+.js .in-v .dg>x-d{animation:dg 1.1s cubic-bezier(.2,.8,.15,1) backwards;animation-delay:calc(var(--i,0)*45ms + var(--n,0)*50ms)}
+@keyframes dg{from{transform:translate(0,500%)}}
+.od{display:inline-block;position:relative;clip-path:inset(0 -.04em)}
+.od>b{visibility:hidden;font-weight:400}
+.od>i{position:absolute;left:0;right:0;top:0;white-space:pre;text-align:center;font-style:normal;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+/* thin lines draw themselves */
+.pc-l li,.nm li,.rf li,.sr,.pn li,details{border-top:0;position:relative}
+.pc-l li::before,.nm li::before,.rf li::before,.sr::before,.pn li::before,summary::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:0 50%}
+.nm li::before,.rf li::before{background:var(--dline)}
+.js .rw.in-v::before,.js .rw.in-v>summary::before{animation:sx 1.1s var(--e) backwards;animation-delay:calc(var(--i,0)*55ms + 80ms)}
+summary{position:relative}
+.fx{border-bottom:0;position:relative}
+.fx div,.fx div:nth-child(even),.fx div:first-child{border:0;position:relative}
+.fx div::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:0 50%}
+.fx div:nth-child(even)::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);transform-origin:50% 0}
+@media(min-width:900px){.fx div:nth-child(3)::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);transform-origin:50% 0}}
+.js .fx .in-v::before{animation:sx 1.1s var(--e) backwards;animation-delay:calc(var(--i,0)*55ms)}
+.js .fx .in-v::after{animation:sy 1.1s var(--e) backwards;animation-delay:calc(var(--i,0)*55ms + .15s)}
+.js .sr i{transition:none;transform:none}
+.js .sr.in-v i{animation:sx 1.2s var(--e) backwards;animation-delay:calc(var(--i,0)*70ms + .2s)}
+/* --- opening --- */
+.cur .sf .hw>span{animation:hw .7s var(--e) backwards;animation-delay:calc(var(--i,0)*70ms)}
+.js .hero .hi{opacity:0}
+.go .hero .hi,.skip .hero .hi{opacity:1;animation:au .9s var(--e) backwards;animation-delay:calc(var(--i,0)*90ms + var(--hd,.7s))}
+.skip{--hd:.1s}
+.go .dm span span{animation:al .8s var(--e) .9s backwards}
+.js .hero .bg img{scale:1.12}
+.go .hero .bg img,.skip .hero .bg img{scale:1;transition:opacity .5s linear,scale 2s cubic-bezier(.2,.7,.1,1)}
+.go .hd .br,.go .hd nav a,.go .hd .btn{animation:ad .8s var(--e) backwards;animation-delay:calc(var(--i,0)*70ms + .55s)}
+.go .hero .btn.lt::after{animation:shn 1.2s ease-out 1.7s}
+/* --- header --- */
+.hd nav a{position:relative;padding:8px 0}
+.hd nav a:hover{text-decoration:none}
+.hd nav a::after,.tl::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--e)}
+.hd nav a.on::after{transform:none;transform-origin:0 50%}
+/* --- buttons --- */
+.btn{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:background-color .25s,scale .5s var(--sp),translate .45s var(--e)}
+.btn:active{transform:none;scale:.94;transition:background-color .25s,scale .12s ease-out,translate .45s var(--e)}
+.bl{display:inline-block;overflow:hidden;overflow:clip;line-height:1.5}
+.bl>span{display:inline-block;position:relative;transition:transform .5s var(--e)}
+.bl>span::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:100%;white-space:nowrap}
+.btn::after{content:"";position:absolute;z-index:-1;inset:-30% auto -30% 0;width:46%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.34),transparent);transform:translate(-130%,0)}
+.btn.lt::after,.hd .btn::after{background:linear-gradient(100deg,transparent,rgb(0 0 0/.1),transparent)}
+@keyframes shn{to{transform:translate(330%,0)}}
+.dk2.s .btn{animation:ap .55s var(--sp) .12s backwards}.dk2.s .btn+.btn{animation-delay:.2s}
+/* --- text links --- */
+.tl{position:relative;text-decoration:none!important;display:inline-block}
+.tl::after{bottom:-1px;height:1px;transform:none}
+.cd .tl{align-self:flex-start;padding-bottom:3px}
+.js .in-v .tl::after{animation:sx 1s var(--e) .45s backwards}
+@keyframes ul{0%{transform:scaleX(1);transform-origin:100% 50%}45%{transform:scaleX(0);transform-origin:100% 50%}46%{transform:scaleX(0);transform-origin:0 50%}100%{transform:scaleX(1);transform-origin:0 50%}}
+/* --- pictures --- */
+.js .im img{transition:opacity .5s linear,transform 1s var(--e)}
+@keyframes zs{from{transform:scale(1.2)}}
+.js .ph.in-v .im img{animation:zs 1.6s var(--e) backwards;animation-delay:calc(var(--i,0)*55ms)}
+.js .gl .an.in-v{animation:none}
+.gl button{-webkit-tap-highlight-color:transparent;transition:scale .5s var(--sp)}
+.gl button:active,.pl button:active{scale:.965;transition-duration:.14s}
+.pl button{transition:scale .5s var(--sp)}
+.pl button .im{border-radius:6px}
+.js .gl .an::after{content:"";position:absolute;inset:0;z-index:3;background:var(--band);transform:translate(0,-101%)}
+.js .gl .an.in-v::after{animation:cu .8s cubic-bezier(.35,.4,.1,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes cu{from{transform:none}}
+.gl button::before{content:"+";position:absolute;z-index:2;right:10px;bottom:10px;width:38px;height:38px;border-radius:99px;background:var(--onD);color:var(--dark);font:400 22px/36px Sans,sans-serif;transform:scale(0);transition:transform .45s var(--sp)}
+@supports(animation-timeline:view(inline)){@media(max-width:899px) and (prefers-reduced-motion:no-preference){
+.rl.live .pn .im{animation:rc linear both;animation-timeline:view(inline)}
+@keyframes rc{0%{transform:scale(.9) rotate(2deg)}50%{transform:none}100%{transform:scale(.9) rotate(-2deg)}}}}
+/* --- roof map --- */
+.dot::before{content:"";position:absolute;inset:0;border-radius:99px;background:var(--onD);z-index:-1;opacity:0}
+.dot{box-shadow:none;isolation:auto}
+.rf.live:not(.zoom) .dot::before{animation:rg 2.8s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:calc(var(--k,0)*.36s)}
+@keyframes rg{0%{opacity:.6;transform:scale(.9)}70%,100%{opacity:0;transform:scale(2.1)}}
+.rf li button{transition:color .25s,transform .5s var(--e);-webkit-tap-highlight-color:transparent}
+.rf li button[aria-pressed=true]{transform:translate(12px,0)}
+/* --- turning the flat --- */
+.tn .v .im{transition:opacity .55s linear,transform .9s var(--e)}
+.tn .v .im:not(.a){transform:scale(.94)}
+/* --- choices: colour spreads from the finger --- */
+.chip,.seg button{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:color .25s,scale .5s var(--sp)}
+.chip:active,.seg button:active{scale:.92;transition-duration:.25s,.1s}
+.chip::before,.seg button::before{content:"";position:absolute;z-index:-1;left:var(--tx,50%);top:var(--ty,50%);width:240%;aspect-ratio:1;border-radius:50%;background:var(--ink);translate:-50% -50%;transform:scale(0);transition:transform .55s var(--e)}
+.seg button::before{background:#251d18}
+.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:none}
+.chip[aria-pressed=true]::before,.seg button[aria-pressed=true]::before{transform:none}
+.fm legend::after{content:"";display:inline-block;width:.36em;height:.68em;margin-left:12px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .5s var(--sp)}
+.fm .ok legend::after{transform:rotate(45deg)}
+.msg span{display:block}
+.fm .rdy::before{content:"";position:absolute;inset:0;border-radius:99px;background:#fff;opacity:0;z-index:-1;animation:rd 1.1s ease-out 2}
+@keyframes rd{0%{opacity:.42;transform:scaleX(0)}100%{opacity:0;transform:none}}
+/* --- sliders --- */
+x-r{position:relative;display:block}
+x-r::before,x-r>i{content:"";position:absolute;left:0;right:0;top:12.5px;height:3px;border-radius:9px;background:var(--dline);pointer-events:none}
+x-r>i{background:var(--gold);transform-origin:0 50%}
+x-r>input{position:relative;display:block;touch-action:pan-y}
+x-r>input[type=range]::-webkit-slider-runnable-track{background:none}x-r>input[type=range]::-moz-range-track{background:none}
+input[type=range]::-webkit-slider-thumb{transition:transform .4s var(--sp)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28)}
+input[type=range]::-moz-range-thumb{transition:transform .4s var(--sp)}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
+/* --- questions --- */
+summary{-webkit-tap-highlight-color:transparent}
+summary::after{transition:transform .55s var(--sp)}
+/* --- full screen pictures --- */
+dialog button{transition:scale .5s var(--sp)}dialog button:active{scale:.88;transition-duration:.1s}
+dialog[open]{animation:fd .3s linear}dialog[open] .c{animation:au .6s var(--e) .12s backwards}
+@keyframes fd{from{opacity:0}}
+/* --- foot --- */
+.lt-r{display:inline-block}
+.js .big .lt-r{opacity:0}
+.js .big.in-v .lt-r{opacity:1;animation:lr 1.1s var(--e) backwards;animation-delay:calc(var(--i,0)*55ms)}
+.js .big.an{opacity:1;animation:none}
+@keyframes lr{from{opacity:0;transform:translate(0,46%) rotate(5deg)}}
+/* --- with a mouse --- */
+@media(hover:hover) and (pointer:fine){
+.btn:hover .bl>span{transform:translate(0,-100%)}
+.btn:hover::after{transform:translate(330%,0);transition:transform .9s var(--e)}
+.hd nav a:hover::after{transform:none;transform-origin:0 50%}
+.tl:hover::after,.js .in-v .tl:hover::after{animation:ul .8s var(--e)}
+.gl button:hover img,.cd article:hover img,.pn:hover .im img,.pl button:hover img{transform:scale(1.06)}
+.gl button:hover::before{transform:none}
+.cd article,.pl{transition:transform .5s var(--e)}
+.chip:hover,.seg button:hover{scale:1.05}
+.rf li button:hover{transform:translate(8px,0)}
+details:not([open]) summary:hover::after{transform:rotate(90deg)}
+.dot:hover{scale:1.2}.dot{transition:opacity .3s,background-color .3s,scale .4s var(--sp)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.14)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28)}
+.fx .sr:hover i{scale:1 1.4}
+}
+/* a phone that cannot keep up gets shorter moves and no endless ones (app.js decides while you scroll) */
+.lite .dot::before{animation:none!important}
+.lite .an.in-v,.lite .hl .hw>span,.lite .ql .qw{animation-duration:.45s!important;animation-delay:0s!important}
+.lite .ph .im img,.lite .rw::before{animation:none!important}
+@media(prefers-reduced-motion:reduce){.js .an,.js .hero .hi,.js .ql .qw,.js .big .lt-r{opacity:1!important}.js .hl .hw>span,.js .wd span{transform:none!important}.js .hero .bg img{scale:1}.js .gl .an::after{display:none}}
